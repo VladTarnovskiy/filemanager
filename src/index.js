@@ -14,6 +14,7 @@ import { createDirectory } from "./filesystem/createDirectory.js";
 import { createFile } from "./filesystem/createFile.js";
 import { renameFile } from "./filesystem/rename.js";
 import { deleteFile } from "./filesystem/delete.js";
+import { getSystemInfo } from "./os/os.js";
 
 const userName = getUsernameArg();
 console.log(`Welcome to the File Manager, ${userName}!`);
@@ -41,6 +42,8 @@ stdin.on("data", async (inputData) => {
       await renameFile(currentPath, twoCommandData);
     } else if (data.startsWith("rm")) {
       await deleteFile(currentPath, commandData);
+    } else if (data.startsWith("os")) {
+      await getSystemInfo(currentPath, commandData);
     } else if (data === ".exit") {
       exit(0);
     } else {
