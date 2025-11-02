@@ -1,0 +1,43 @@
+import { stdin, exit } from "process";
+import { getUsernameArg } from "./utils/getUserName.js";
+import { showCurrentPath } from "./utils/showCurrentPath.js";
+import { getUpPath } from "./navigation/getUpPath.js";
+import {
+  getInputCommandData,
+  getTwoInputCommandData,
+} from "./utils/getInputCommandData.js";
+import { currentPathStorage } from "./storage/pathStorage.js";
+import { goToDirectoryByPath } from "./navigation/goToDirectoryByPath.js";
+import { getFilesList } from "./navigation/getFileList.js";
+
+const userName = getUsernameArg();
+console.log(`Welcome to the File Manager, ${userName}!`);
+
+stdin.on("data", async (inputData) => {
+  const currentPath = currentPathStorage.path;
+  const data = inputData.toString().trim().replace(/\s+/g, " ");
+  const commandData = getInputCommandData(data);
+  const twoCommandData = getTwoInputCommandData(data);
+
+  try {
+    if (data === "up") {
+      await getUpPath(currentPath);
+    } else if (data.startsWith("cd")) {
+      await goToDirectoryByPath(currentPath, commandData);
+    } else if (data.startsWith("ls")) {
+      await getFilesList(currentPath);
+    } else if (data === ".exit") {
+      exit(0);
+    } else {
+      throw new Error("Command doesnt exist");
+    }
+  } catch (error) {
+    console.error(error);
+    showCurrentPath(currentPath);
+  }
+});
+
+process.on("SIGINT", () => exit(0));
+process.on("exit", () =>
+  console.log(`Thank you for using File Manager, ${userName}, goodbye!`)
+);
