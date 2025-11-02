@@ -9,6 +9,9 @@ import {
 import { currentPathStorage } from "./storage/pathStorage.js";
 import { goToDirectoryByPath } from "./navigation/goToDirectoryByPath.js";
 import { getFilesList } from "./navigation/getFileList.js";
+import { readFile } from "./filesystem/readFile.js";
+import { createDirectory } from "./filesystem/createDirectory.js";
+import { createFile } from "./filesystem/createFile.js";
 
 const userName = getUsernameArg();
 console.log(`Welcome to the File Manager, ${userName}!`);
@@ -26,6 +29,12 @@ stdin.on("data", async (inputData) => {
       await goToDirectoryByPath(currentPath, commandData);
     } else if (data.startsWith("ls")) {
       await getFilesList(currentPath);
+    } else if (data.startsWith("cat")) {
+      await readFile(currentPath, commandData);
+    } else if (data.startsWith("add")) {
+      await createFile(currentPath, commandData);
+    } else if (data.startsWith("mkdir")) {
+      await createDirectory(currentPath, commandData);
     } else if (data === ".exit") {
       exit(0);
     } else {
