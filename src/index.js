@@ -1,4 +1,4 @@
-import { stdin, exit, cwd } from "process";
+import { stdin, exit } from "process";
 import { getUsernameArg } from "./utils/getUserName.js";
 import { showCurrentPath } from "./utils/showCurrentPath.js";
 import { getUpPath } from "./navigation/getUpPath.js";
@@ -18,6 +18,8 @@ import { deleteFile } from "./filesystem/delete.js";
 import { getSystemInfo } from "./os/os.js";
 import { calculateHash } from "./hash/calcHash.js";
 import { moveFile } from "./filesystem/move.js";
+import { compressFile } from "./zlib/compress.js";
+import { decompressFile } from "./zlib/decompress.js";
 
 const userName = getUsernameArg();
 console.log(`Welcome to the File Manager, ${userName}!`);
@@ -27,7 +29,7 @@ stdin.on("data", async (inputData) => {
   const data = inputData.toString().trim().replace(/\s+/g, " ");
   const commandData = getInputCommandData(data);
   const twoCommandData = getTwoInputCommandData(data);
-  console.log("lol", cwd());
+
   try {
     if (data === "up") {
       await getUpPath(currentPath);
@@ -53,6 +55,10 @@ stdin.on("data", async (inputData) => {
       await getSystemInfo(currentPath, commandData);
     } else if (data.startsWith("hash")) {
       await calculateHash(currentPath, commandData);
+    } else if (data.startsWith("compress")) {
+      await compressFile(currentPath, twoCommandData);
+    } else if (data.startsWith("decompress")) {
+      await decompressFile(currentPath, twoCommandData);
     } else if (data === ".exit") {
       exit(0);
     } else {

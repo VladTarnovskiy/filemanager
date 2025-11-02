@@ -33,6 +33,7 @@ export const copyFile = async (currentPath, pathData) => {
     writeStream.on("error", (error) => {
       console.error("Operation failed, cant copy file");
     });
+
     readStream.pipe(writeStream);
     console.log("File has been copied!");
     showCurrentPath(currentPath);
