@@ -1,7 +1,6 @@
 import { homedir } from "node:os";
 
 export const currentPathStorage = {
-  //   initialPath: homedir(),
   _path: homedir(),
 
   set path(data) {
